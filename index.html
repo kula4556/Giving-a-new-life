@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ໃຫ້ຊີວິດໃຫ້ແກ່ໝາກໄມ້ທີ່ບໍ່ມີຄ່າ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ໜ້າເຂົ້າລະບົບ -->
+<div id="loginPage" class="login-container">
+    <div class="login-box">
+        <div class="text-center">
+            <div class="login-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h1>ໃຫ້ຊີວິດໃຫ້ແກ່ໝາກໄມ້ທີ່ບໍ່ມີຄ່າ</h1>
+            <p>ຮ່ວມເປັນສ່ວນໜຶ່ງໃນພາລະກິດດ້ານຄວາມຍືນຍົງ</p>
+        </div>
+
+        <div class="login-form">
+            <div class="input-group">
+                <label>ຊື່ຂອງເຈົ້າ</label>
+                <input type="text" id="nameInput" placeholder="ປ້ອນຊື່ຂອງເຈົ້າ" required>
+            </div>
+
+            <div class="input-group">
+                <label>ອີເມວ</label>
+                <input type="email" id="emailInput" placeholder="your.email@example.com" required>
+            </div>
+
+            <button class="btn-primary" onclick="handleLogin()">ເຂົ້າເວັບໄຊ</button>
+        </div>
+
+        <div class="divider">
+            <span>ຫຼື</span>
+        </div>
+
+        <button class="btn-secondary" onclick="handleScanQR()">
+            <i class="fas fa-camera"></i>
+            ສະແກນ QR ເພື່ອເຂົ້າລະບົບ
+        </button>
+    </div>
+</div>
+
+<!-- ເນື້ອຫາເວັບໄຊ -->
+<div id="mainSite" class="main-site">
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>ໃຫ້ຊີວິດໃຫ້ແກ່ໝາກໄມ້ທີ່ບໍ່ມີຄ່າ</h1>
+            </div>
+            <div class="user-info">
+                ຍິນດີຕ້ອນຮັບ, <span id="userName">ຜູ້ໃຊ້</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h2>ປ່ຽນຂີ້ເຫຍື້ອໃຫ້ເປັນຄຸ້ມຄ່າ</h2>
+        <p>ຮ່ວມມືກັນຫຼຸດຜ່ອນການເສຍເປື້ອນອາຫານ ແລະ ຟື້ນຊີວິດໃຫ້ໝາກໄມ້ທີ່ກຳລັງຈະຖືກທິ້ງໄປ</p>
+    </section>
+
+    <!-- Cards -->
+    <section class="cards-section">
+        <div class="cards-grid">
+
+            <div class="card" onclick="showModal('about')">
+                <div class="card-icon green">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>ກ່ຽວກັບໂຄງການ</h3>
+                <p>ຮຽນຮູ້ພາລະກິດຂອງພວກເຮົາໃນການຊ່ວຍຊີວິດແກ່ໝາກໄມ້ທີ່ຖືກທິ້ງ</p>
+                <div class="card-link">ກົດເພື່ອອ່ານເພີ່ມ →</div>
+            </div>
+
+            <div class="card" onclick="showModal('benefits')">
+                <div class="card-icon orange">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>ປະໂຫຍດຂອງການໃຊ້ໝາກໄມ້ຄ້າງ</h3>
+                <p>ຄົ້ນພົບຂໍ້ດີດ້ານສິ່ງແວດລ້ອມ ແລະ ສັງຄົມ</p>
+                <div class="card-link">ກົດເພື່ອອ່ານເພີ່ມ →</div>
+            </div>
+
+            <div class="card" onclick="showModal('preservation')">
+                <div class="card-icon yellow">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>ວິທີການຮັກສາ</h3>
+                <p>ສຳຫຼວດເທັກນິກໃໝ່ໆໃນການຍືດອາຍຸໝາກໄມ້</p>
+                <div class="card-link">ກົດເພື່ອອ່ານເພີ່ມ →</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Image section -->
+    <section class="image-section">
+        <div class="image-content">
+            <h2>ຜົນງານຂອງພວກເຮົາ</h2>
+            <div class="image-grid">
+
+                <div class="image-placeholder">
+                    <i class="fas fa-leaf"></i>
+                    <p>ຮູບໝາກໄມ້ທີ່ຊ່ວຍຊີວິດ</p>
+                </div>
+
+                <div class="image-text">
+                    <h3>ການປ່ຽນແປງທີ່ເກີດຂຶ້ນ</h3>
+                    <p>ທຸກໆມື້ພວກເຮົາຊ່ວຍຊີວິດໝາກໄມ້ນັບພັນກິໂລທີ່ກຳລັງຈະຖືກທິ້ງ. ພວກເຮົາຮ່ວມມືກັບຊາວສວນ, ຕະຫຼາດ ແລະ ຊຸມຊົນ ເພື່ອເກັບກໍາ ແລະ ຟື້ນຕົວໝາກໄມ້ເຫຼົ່ານັ້ນ.</p>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number green">15K+</div>
+                            <div class="stat-label">ໝາກໄມ້ທີ່ຊ່ວຍໄດ້</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number orange">50+</div>
+                            <div class="stat-label">ພາກສ່ວນຮ່ວມ</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number yellow">3</div>
+                            <div class="stat-label">ສະຖານທີ່ເຮັດວຽກ</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Map section -->
+    <section class="map-section">
+        <div class="map-content">
+            <h2>ສະຖານທີ່ປູກໃນປັດຈຸບັນ</h2>
+
+            <div class="map-grid">
+                <div class="location-list">
+                    <p>ໂຄງການຂອງພວກເຮົາກຳລັງດຳເນີນງານໃນຫຼາຍພື້ນທີ່ ເພື່ອຊ່ວຍຫຼຸດການເສຍເປື້ອນອາຫານ.</p>
+
+                    <div class="location-items">
+
+                        <div class="location-item" onclick="selectLocation(1)">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>ສວນຊຸມຊົນ - ກາງເມືອງ</h4>
+                                <p>ສູນຊ່ວຍໝາກໄມ້ເສຍ</p>
+                                <small>ພິກັດ: 40.7128, -74.0060</small>
+                            </div>
+                        </div>
+
+                        <div class="location-item" onclick="selectLocation(2)">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>ສວນແມ່ນ້ຳ Riverside</h4>
+                                <p>ສະຖານທີ່ແປຮູບ</p>
+                                <small>ພິກັດ: 40.7580, -73.9855</small>
+                            </div>
+                        </div>
+
+                        <div class="location-item" onclick="selectLocation(3)">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>ຟາມ Green Valley</h4>
+                                <p>ສະຖານທີ່ປູກຫຼັກ</p>
+                                <small>ພິກັດ: 40.6782, -73.9442</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400" class="map-bg">
+                        <rect width="400" height="400" fill="#e5e7eb"/>
+                        <line x1="0" y1="100" x2="400" y2="100" stroke="#9ca3af" stroke-width="1"/>
+                        <line x1="0" y1="200" x2="400" y2="200" stroke="#9ca3af" stroke-width="1"/>
+                        <line x1="0" y1="300" x2="400" y2="300" stroke="#9ca3af" stroke-width="1"/>
+                        <line x1="100" y1="0" x2="100" y2="400" stroke="#9ca3af" stroke-width="1"/>
+                        <line x1="200" y1="0" x2="200" y2="400" stroke="#9ca3af" stroke-width="1"/>
+                        <line x1="300" y1="0" x2="300" y2="400" stroke="#9ca3af" stroke-width="1"/>
+                    </svg>
+
+                    <div class="map-marker" style="left: 30%; top: 35%;" onclick="selectLocation(1)">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-label">ສວນຊຸມຊົນ - ກາງເມືອງ</div>
+                    </div>
+                    <div class="map-marker" style="left: 55%; top: 50%;" onclick="selectLocation(2)">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-label">ສວນ Riverside</div>
+                    </div>
+                    <div class="map-marker" style="left: 80%; top: 65%;" onclick="selectLocation(3)">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-label">ຟາມ Green Valley</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-leaf"></i>
+                <span>ໃຫ້ຊີວິດໃຫ້ໝາກໄມ້ທີ່ບໍ່ມີຄ່າ</span>
+            </div>
+            <p>ພວກເຮົາຮ່ວມກັນສາມາດຫຼຸດຜ່ອນຂີ້ເຫຍື້ອອາຫານໄດ້</p>
+            <p class="copyright">© 2024 ສິດທິຂອງເວັບໄຊທັງໝົດ</p>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Modal ສຳລັບເນື້ອຫາ -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<!-- QR Modal - ແກ້ໄຂແລ້ວ -->
+<div id="qrModal" class="qr-modal">
+    <div class="qr-modal-content">
+        <div class="qr-modal-header">
+            <h2>ສະແກນ QR Code</h2>
+            <button class="qr-modal-close" onclick="closeQRModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="qr-modal-body">
+            <div id="qrReader"></div>
+            <p style="margin-top: 15px; color: #6b7280;">ວາງ QR Code ຢູ່ໜ້າກ້ອງເພື່ອສະແກນ</p>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- QR Code Library -->
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<!-- JavaScript ຂອງເຈົ້າ -->
+<script src="opp.js"></script>
+
+</body>
+</html>
